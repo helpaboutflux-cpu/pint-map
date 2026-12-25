@@ -35,13 +35,28 @@ export function trendScore(p) {
   return s;
 }
 
+export function sourceOf(p) {
+  return p.source || "genrank";
+}
+
+export function rankOrder(a, b) {
+  const sa = sourceOf(a), sb = sourceOf(b);
+  if (sa !== sb) {
+    const w = { genrank: 0, kakao: 1, overseas: 2 };
+    return (w[sa] ?? 3) - (w[sb] ?? 3);
+  }
+  if (sa === "kakao") return (a.kakaoRank || 9999) - (b.kakaoRank || 9999) || a.name.localeCompare(b.name, "ko");
+  if (sa === "overseas") return (b.sitelinks || 0) - (a.sitelinks || 0) || (a.wikidataRank || 999) - (b.wikidataRank || 999) || a.name.localeCompare(b.name, "ko");
+  return trendScore(b) - trendScore(a) || b.mentions - a.mentions || (a.meanRank ?? 99) - (b.meanRank ?? 99) || a.name.localeCompare(b.name, "ko");
+}
+
 export function sortForList(list, sort = "trend", origin = null) {
   const arr = list.slice();
   if (sort === "distance" && origin && Number.isFinite(origin.lat) && Number.isFinite(origin.lon)) {
     arr.forEach((p) => { p._d = haversineKm(origin.lat, origin.lon, p.lat, p.lon); });
-    arr.sort((a, b) => a._d - b._d || trendScore(b) - trendScore(a));
+    arr.sort((a, b) => a._d - b._d || rankOrder(a, b));
   } else {
-    arr.sort((a, b) => trendScore(b) - trendScore(a) || b.mentions - a.mentions || a.meanRank - b.meanRank || a.name.localeCompare(b.name, "ko"));
+    arr.sort(rankOrder);
   }
   return arr;
 }
@@ -152,12 +167,26 @@ export function compactPlace(p, origin = null) {
     tags: p.tags, mentions: p.mentions, score: p.score, badge: p.badge, hot: p.hot,
     trend: p.trend ? { delta: p.trend.delta, rankDelta: p.trend.rankDelta, isNew: p.trend.isNew, rankNow: p.trend.rankNow, historySize: p.trend.historySize } : null,
     hasKakao: !!p.kakao,
+    source: sourceOf(p),
+    kakaoId: p.kakao ? p.kakao.id : null,
+    kakaoRank: p.kakaoRank || null,
+    sitelinks: p.sitelinks || null,
+    wikipediaUrl: p.wikipedia ? p.wikipedia.url : null,
+    wikidataUrl: p.wikidataUrl || null,
+    googleMapsUrl: p.googleMapsUrl || null,
+    live: !!p.live,
   };
-  if (origin) o.distanceKm = Math.round(haversineKm(origin.lat, origin.lon, p.lat, p.lon) * 10) / 10;
+  if (origin) {
+    const d = Math.round(haversineKm(origin.lat, origin.lon, p.lat, p.lon) * 10) / 10;
+    o.distanceKm = p.distanceKm != null ? p.distanceKm : d;
+  }
   return o;
 }
 
 export function placeHeadline(p) {
+  const src = sourceOf(p);
+  if (src === "kakao") return [p.catShort, p.hood, "카카오맵 기준"].filter(Boolean).join(" · ");
+  if (src === "overseas") return [p.catShort, p.hood, "위키백과·위키데이터 기준"].filter(Boolean).join(" · ");
   const parts = [p.catShort];
   if (p.hood) parts.push(p.hood);
   parts.push(`AI 6곳 중 ${p.mentions}곳 추천`);
@@ -165,6 +194,9 @@ export function placeHeadline(p) {
 }
 
 export function trendSentence(p) {
+  const src = sourceOf(p);
+  if (src === "kakao") return `카카오맵에서 찾은 ${p.cityName}의 실제 장소예요. 이 지역은 GenRank AI 실측 질문이 아직 없어 AI 점수·순위는 표시하지 않아요.`;
+  if (src === "overseas") return `해외 장소예요. 위키데이터·한국어 위키백과에 등재된 명소이고, 카카오맵 상세 정보는 지원하지 않아요.`;
   if (!p.trend) return p.mentions >= 4 ? `AI 6곳 중 ${p.mentions}곳이 공통으로 꼽았어요.` : `AI 6곳 중 ${p.mentions}곳이 꼽았어요.`;
   const t = p.trend;
   if (t.isNew) return `지난주(${t.prevMentions ? t.prevMentions + "곳" : "0곳"})에는 없던 곳이 이번 주 ${t.mentions}곳의 AI에 새로 꼽혔어요.`;

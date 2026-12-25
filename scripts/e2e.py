@@ -65,7 +65,7 @@ def run_http_checks():
     except Exception:
         pass
     check("health 200 + ok", st == 200 and j.get("ok") is True, f"week={j.get('week_start')} counts={j.get('counts')}")
-    check("health counts", j.get("counts", {}).get("places") == 1001 and j.get("cities") == 11, j.get("counts"))
+    check("health counts", j.get("counts", {}).get("places") == 1947 and j.get("cities") == 40, j.get("counts"))
     week_label = j.get("edition", "")
 
     st, home, h = http_get("/")
@@ -105,7 +105,7 @@ def run_http_checks():
         title = (re.search(r"<title>(.*?)</title>", b) or [None, ""])[1]
         if st == 200 and c["name"] in title and f"/og/city-{c['slug']}.png" in b:
             city_ok += 1
-    check("11 city SSR pages (title/og)", city_ok == 11, f"{city_ok}/11")
+    check("40 city SSR pages (title/og)", city_ok == 40, f"{city_ok}/40")
 
     # place detail
     slug = urllib.parse.quote(HERO["slug"])
@@ -132,7 +132,7 @@ def run_http_checks():
     check("robots.txt allow + sitemap", st == 200 and "Allow: /" in rb and "Sitemap:" in rb and "Disallow" not in rb)
     st, sm, _ = http_get("/sitemap.xml")
     n_urls = sm.count("<loc>")
-    check("sitemap has city + place URLs", st == 200 and "/city/seoul" in sm and "/place/" in sm and n_urls >= 1001 + 11 + 4, f"{n_urls} urls")
+    check("sitemap has city + place URLs", st == 200 and "/city/seoul" in sm and "/city/gimpo" in sm and "/place/" in sm and n_urls >= 1947 + 40 + 4, f"{n_urls} urls")
 
     # API
     st, b, _ = http_get("/api/places?city=seoul&tab=dining")
@@ -174,7 +174,7 @@ def run_http_checks():
                     bad.append(name)
         except Exception:
             bad.append(name)
-    check("OG PNG cards (14) served", not bad, bad[:4])
+    check("OG PNG cards (43) served", not bad, bad[:4])
     return {"ok_cards": len(ok_cards), "kakao_checked": len(with_kakao), "week": week_label}
 
 
@@ -328,7 +328,7 @@ def run_mobile(p):
         page.evaluate("() => { const p=document.querySelector('#panel'); if(p.dataset.snap!=='peek'){ document.querySelector('#sheetHandle').click(); } }")
         page.wait_for_timeout(450)
         page.click("#cityBtn"); page.wait_for_timeout(300)
-        check("M city sheet opens (11 cities)", page.locator("#citySheet").is_visible() and page.locator("#citySheet .city-cell").count() == 11)
+        check("M city sheet opens (40 cities)", page.locator("#citySheet").is_visible() and page.locator("#citySheet .city-cell").count() == 40)
         page.locator('#citySheet .city-cell[data-city="busan"]').click()
         page.wait_for_timeout(1400)
         bc = page.locator("#listCount").inner_text()

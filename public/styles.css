@@ -485,3 +485,37 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
+
+/* ---------------- EXPANSION: regions · overseas · real-time search ---------------- */
+.badge-kakao{background:#F4F4F5;color:#3F3F46}
+.badge-live{background:#18181B;color:#fff}
+.badge-overseas{background:#FFF7ED;color:#C2410C;box-shadow:inset 0 0 0 1px #FDBA74}
+.pcard-badge-src{position:absolute;right:8px;top:8px;z-index:1}
+.pcard-src-alt{color:var(--orange-dd)}
+.rank-ai-alt{color:var(--ink2);font-weight:700}
+.city-search{margin-bottom:10px;background:#F4F4F3}
+.city-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14.5px;font-weight:600;color:var(--ink)}
+.city-search .search-clear{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:var(--muted);background:#E7E5E4;flex:0 0 auto}
+.city-group-tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.city-group-tabs::-webkit-scrollbar{display:none}
+.city-group-tab{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:800;color:var(--ink2);white-space:nowrap;flex:0 0 auto}
+.city-group-tab em{font-style:normal;font-size:11px;color:var(--muted2);font-weight:700}
+.city-group-tab.is-active{background:var(--orange);border-color:var(--orange);color:#fff}
+.city-group-tab.is-active em{color:rgba(255,255,255,.88)}
+.city-empty{font-size:13px;color:var(--muted);padding:14px 4px;text-align:center}
+.overlay-card-city{max-height:88dvh}
+.city-cell strong,.city-cell span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-group-title{display:flex;align-items:center;gap:6px;padding:14px 2px 6px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.sr-group-title em{font-style:normal;font-weight:600;color:var(--muted2);font-size:11.5px}
+.sr-group-live{color:var(--orange-dd)}
+.city-genrank-overseas{margin-top:6px}
+.city-genrank-overseas h2{margin-bottom:6px}
+.ovs-q-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ovs-q-list a{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ovs-q-list strong{font-size:13px}
+.ovs-q-list span{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ovs-q-list a:active{border-color:var(--orange)}
+.overseas-miss .btn{align-self:flex-start;margin-top:2px}
+.overseas-miss{margin-top:2px}
+
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}

@@ -1,0 +1,117 @@
+{
+ "base": "https://pint-map.helpaboutflux.workers.dev",
+ "passed": 22,
+ "total": 22,
+ "results": [
+  {
+   "name": "M /city/gimpo h1 + 45곳",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M /city/gimpo pins + cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M /city/gimpo no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M /city/gimpo photos load",
+   "ok": true,
+   "detail": "2/8"
+  },
+  {
+   "name": "M /city/gimpo no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M map loads (pending no errors)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M city sheet opens (40 cells, 4 tabs)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M city picker search 김포 → 1 cell",
+   "ok": true,
+   "detail": "['gimpo']"
+  },
+  {
+   "name": "M city switch → 김포 45곳",
+   "ok": true,
+   "detail": "김포 · 45곳"
+  },
+  {
+   "name": "M gimpo pins + list rows + AI 실측",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M gimpo no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M explore '김포 장기동' live results",
+   "ok": true,
+   "detail": "‘김포 장기동’ 실시간 검색 · 경기 김포시 장기동 · 40곳"
+  },
+  {
+   "name": "M explore pins on map",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "M explore no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M home overlay search → 카카오맵 실시간 검색 section",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "M live search item → 실시간 장소 상세",
+   "ok": true,
+   "detail": "https://pint-map.helpaboutflux.workers.dev/place/kakao-886426478?lat=37.6381516656698&lon=126.67739488331699"
+  },
+  {
+   "name": "M /city/tokyo OpenFreeMap (engine=ofm) + pins",
+   "ok": true,
+   "detail": "ofm"
+  },
+  {
+   "name": "M /city/tokyo no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M /city/tokyo no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M seoul regression: 323곳 + GenRank badge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M map no console errors (all flows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M map no failed requests",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

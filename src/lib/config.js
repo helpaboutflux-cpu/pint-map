@@ -22,6 +22,24 @@ export const VELOMAPS_API = "https://velomaps-api.helpaboutflux.workers.dev";
 export const OFM_STYLE_LIGHT = "https://tiles.openfreemap.org/styles/positron";
 export const OFM_STYLE_BRIGHT = "https://tiles.openfreemap.org/styles/bright";
 
+// Kakao Local REST (keyword / category search) from the Worker uses the same public
+// Velo Maps JavaScript key with the web-origin KA header the front-end SDK already uses.
+export const KAKAO_KA = "sdk/1.4.0 os/web origin/https://helpaboutflux-cpu.github.io";
+
+// City picker region tabs (권역 탭) + overseas
+export const CITY_GROUPS = [
+  { id: "seoul", label: "서울" },
+  { id: "metro", label: "경기·인천" },
+  { id: "local", label: "지방" },
+  { id: "overseas", label: "해외" },
+];
+
+export const SOURCE_LABEL = {
+  genrank: "GenRank 실측",
+  kakao: "카카오맵 기준",
+  wikidata: "해외 · 위키백과 기준",
+};
+
 export const TABS = [
   { id: "all", label: "전체" },
   { id: "dining", label: "맛집" },

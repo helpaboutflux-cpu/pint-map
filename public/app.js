@@ -53,6 +53,10 @@
     arrowUpRight: '<path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/>',
     refresh: '<path d="M19 8.5A7.5 7.5 0 0 0 5.5 7L4 9"/><path d="M4 4.5V9h4.5"/><path d="M5 15.5A7.5 7.5 0 0 0 18.5 17l1.5-2"/><path d="M20 19.5V15h-4.5"/>',
     locate: '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>',
+    chevronDown: '<path d="M6 9l6 6 6-6"/>',
+    compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2.2 5-4.8 2 2.2-5 4.8-2Z"/>',
+    bookmark: '<path d="M7 4.5h10v15l-5-3.4-5 3.4v-15Z"/>',
+    trend: '<path d="M4 16.5l5-5 3.5 3.5L20 7"/><path d="M15 7h5v5"/>',
   };
   function ico(name, size, cls) {
     size = size || 20;
@@ -65,6 +69,24 @@
   function badgeHtml(p) {
     if (!p.badge) return "";
     return '<span class="badge ' + (p.badge === "NEW" ? "badge-new" : "badge-up") + '">' + esc(p.badge) + "</span>";
+  }
+  function srcOf(p) { return (p && p.source) || "genrank"; }
+  function isLive(p) { return srcOf(p) === "kakao" && !!p.live; }
+  function srcBadge(p) {
+    var src = srcOf(p);
+    if (src === "overseas") return '<span class="badge badge-overseas">해외 · 위키</span>';
+    if (src === "kakao" && p.live) return '<span class="badge badge-live">실시간</span>';
+    if (src === "kakao") return '<span class="badge badge-kakao">카카오맵</span>';
+    return "";
+  }
+  function placeHref(p) {
+    return "/place/" + encodeURIComponent(p.slug) + (isLive(p) && p.lat != null ? "?lat=" + p.lat + "&lon=" + p.lon : "");
+  }
+  function placeSub(p) {
+    var src = srcOf(p);
+    if (src === "overseas") return "위키 문서 " + (p.sitelinks || 0) + "개 언어";
+    if (src === "kakao") return isLive(p) ? "카카오맵 실시간" : "카카오맵 기준";
+    return "AI 6곳 중 " + p.mentions + "곳";
   }
 
   // ---------- localStorage (saved / visited) ----------
@@ -172,27 +194,37 @@
   function rankRow(p, i, origin) {
     var dist = "";
     if (origin) dist = '<span class="rank-dist">' + (p.distanceKm != null ? p.distanceKm : Math.round(haversine(origin.lat, origin.lon, p.lat, p.lon) * 10) / 10) + "km</span>";
-    var q = grQ(p);
+    var src = srcOf(p), q = src === "genrank" ? grQ(p) : "";
+    var extra = src === "genrank" ? '<span class="rank-ai">AI 6곳 중 ' + p.mentions + "곳</span>"
+      : src === "overseas" ? '<span class="rank-ai rank-ai-alt">위키 문서 ' + (p.sitelinks || 0) + "개 언어</span>"
+      : '<span class="rank-ai rank-ai-alt">' + (isLive(p) ? "카카오맵 실시간" : "카카오맵 기준") + "</span>";
+    var statusPill = src === "overseas" ? '<span class="status-pill is-unknown">카카오 상세 미지원</span>' : '<span class="status-pill" data-status="' + esc(p.slug) + '">정보 확인 중</span>';
+    var srcLink = q ? '<a class="rank-src" href="' + esc(q) + '" target="_blank" rel="noopener" aria-label="GenRank.com 원문 질문" title="GenRank.com 원문 질문">' + ico("arrowUpRight", 13) + "</a>"
+      : (src === "overseas" && p.wikipediaUrl ? '<a class="rank-src" href="' + esc(p.wikipediaUrl) + '" target="_blank" rel="noopener" aria-label="위키백과 원문" title="위키백과 원문">' + ico("arrowUpRight", 13) + "</a>" : "");
     return '<li class="rank-row" data-slug="' + esc(p.slug) + '" data-id="' + esc(p.id) + '">' +
       '<button class="rank-main" type="button" data-select="' + esc(p.slug) + '">' +
       '<span class="rank-num">' + (i + 1) + "</span>" +
       '<span class="rank-info"><span class="rank-name-row"><strong class="rank-name">' + esc(p.name) + "</strong>" + badgeHtml(p) + "</span>" +
-      '<span class="rank-sub"><span class="status-pill" data-status="' + esc(p.slug) + '">정보 확인 중</span><span class="rank-cat">' + esc(p.catShort) + (p.hood ? " · " + esc(p.hood) : "") + '</span><span class="rank-ai">AI 6곳 중 ' + p.mentions + "곳</span>" + dist + "</span></span></button>" +
-      (q ? '<a class="rank-src" href="' + esc(q) + '" target="_blank" rel="noopener" aria-label="GenRank.com 원문 질문" title="GenRank.com 원문 질문">' + ico("arrowUpRight", 13) + "</a>" : "") +
-      '<a class="rank-thumb" href="/place/' + encodeURIComponent(p.slug) + '" data-thumb="' + esc(p.slug) + '" aria-label="' + esc(p.name) + ' 사진"><span class="thumb-fallback">' + ico(catIcon(p), 20) + '</span><img alt="" loading="lazy" decoding="async" hidden></a>' +
+      '<span class="rank-sub">' + statusPill + '<span class="rank-cat">' + esc(p.catShort) + (p.hood ? " · " + esc(p.hood) : "") + "</span>" + extra + dist + "</span></span></button>" +
+      srcLink +
+      '<a class="rank-thumb" href="' + esc(placeHref(p)) + '" data-thumb="' + esc(p.slug) + '" aria-label="' + esc(p.name) + ' 사진"><span class="thumb-fallback">' + ico(catIcon(p), 20) + '</span><img alt="" loading="lazy" decoding="async" hidden></a>' +
       "</li>";
   }
   function pcard(p) {
-    var q = grQ(p);
-    return '<div class="pcard" data-slug="' + esc(p.slug) + '"><a class="pcard-main" href="/place/' + encodeURIComponent(p.slug) + '">' +
-      '<div class="pcard-thumb" data-thumb="' + esc(p.slug) + '"><span class="thumb-fallback">' + ico(catIcon(p), 26) + '</span><img alt="" loading="lazy" decoding="async" hidden>' + (p.badge ? '<span class="badge ' + (p.badge === "NEW" ? "badge-new" : "badge-up") + ' pcard-badge">' + esc(p.badge) + "</span>" : "") + "</div>" +
+    var q = srcOf(p) === "genrank" ? grQ(p) : "";
+    var src = srcOf(p);
+    var srcLink = q ? '<a class="pcard-src" href="' + esc(q) + '" target="_blank" rel="noopener" title="GenRank.com 원문 질문">GenRank.com 원문 ' + ico("arrowUpRight", 12) + "</a>"
+      : (src === "overseas" && p.wikipediaUrl ? '<a class="pcard-src pcard-src-alt" href="' + esc(p.wikipediaUrl) + '" target="_blank" rel="noopener">위키백과 원문 ' + ico("arrowUpRight", 12) + "</a>"
+        : (src === "kakao" ? '<span class="pcard-src pcard-src-alt">' + (isLive(p) ? "카카오맵 실시간 검색" : "카카오맵 기준 인기 장소") + "</span>" : ""));
+    return '<div class="pcard" data-slug="' + esc(p.slug) + '"><a class="pcard-main" href="' + esc(placeHref(p)) + '">' +
+      '<div class="pcard-thumb" data-thumb="' + esc(p.slug) + '"><span class="thumb-fallback">' + ico(catIcon(p), 26) + '</span><img alt="" loading="lazy" decoding="async" hidden>' + (p.badge ? '<span class="badge ' + (p.badge === "NEW" ? "badge-new" : "badge-up") + ' pcard-badge">' + esc(p.badge) + "</span>" : "") + (src !== "genrank" ? '<span class="pcard-badge-src">' + srcBadge(p) + "</span>" : "") + "</div>" +
       '<div class="pcard-body"><strong class="pcard-name">' + esc(p.name) + '</strong><span class="pcard-meta"><span class="status-pill" data-status="' + esc(p.slug) + '">영업 정보 확인 중</span><span class="pcard-cat">' + esc(p.catShort) + "</span></span></div></a>" +
-      (q ? '<a class="pcard-src" href="' + esc(q) + '" target="_blank" rel="noopener" title="GenRank.com 원문 질문">GenRank.com 원문 ' + ico("arrowUpRight", 12) + "</a>" : "") + "</div>";
+      srcLink + "</div>";
   }
   function previewHtml(p, origin) {
-    var sub = [p.catShort, p.hood || p.cityName, "AI 6곳 중 " + p.mentions + "곳"];
+    var sub = [p.catShort, p.hood || p.cityName, placeSub(p)];
     if (origin) sub.push(Math.round(haversine(origin.lat, origin.lon, p.lat, p.lon) * 10) / 10 + "km");
-    return '<div class="preview-main"><strong class="preview-name">' + esc(p.name) + " " + badgeHtml(p) + '</strong><span class="preview-sub">' + esc(sub.join(" · ")) + '</span></div><a class="preview-cta" href="/place/' + encodeURIComponent(p.slug) + '">상세 ' + ico("chevronRight", 16) + '</a><button class="preview-close" type="button" aria-label="닫기">' + ico("close", 16) + "</button>";
+    return '<div class="preview-main"><strong class="preview-name">' + esc(p.name) + " " + badgeHtml(p) + " " + srcBadge(p) + '</strong><span class="preview-sub">' + esc(sub.join(" · ")) + '</span></div><a class="preview-cta" href="' + esc(placeHref(p)) + '">상세 ' + ico("chevronRight", 16) + '</a><button class="preview-close" type="button" aria-label="닫기">' + ico("close", 16) + "</button>";
   }
 
   // ---------- MAP APP ----------
@@ -205,6 +237,7 @@
       city: boot.city || { slug: "seoul", name: "서울", center: [37.5665, 126.978] },
       tab: boot.tab || "all", chip: boot.chip || "", sort: boot.sort || "trend", q: "",
       places: boot.places || [], origin: null, radius: null, selected: null, weather: boot.weather || null,
+      live: null, nearby: null, liveMeta: null,
     };
     var cities = boot.cities || [];
     var panel = $("#panel"), handle = $("#sheetHandle"), previewCard = $("#previewCard");
@@ -216,15 +249,27 @@
     }
     function cityObj(slug) { return cities.filter(function (c) { return c.slug === slug; })[0] || state.city; }
     function cityLabel() {
+      if (state.q) {
+        var lm = state.liveMeta;
+        if (lm && lm.regionLabel) return "‘" + state.q + "’ 실시간 검색 · " + lm.regionLabel;
+        return "‘" + state.q + "’ 검색";
+      }
       if (state.origin && state.radius) return "내 주변 " + state.radius + "km";
-      if (state.q) return "‘" + state.q + "’ 검색";
+      if (state.origin) return "내 주변 실시간";
       return state.city.name || "서울";
+    }
+    function isOverseasCity() { return !!(state.city && state.city.overseas); }
+    function cityDataSource() { return (state.city && state.city.dataSource) || "genrank"; }
+    function sortLabel() {
+      if (state.sort === "distance") return "거리순";
+      if (isOverseasCity()) return "위키 문서순";
+      return cityDataSource() === "genrank" ? "트렌드순" : "카카오 추천순";
     }
     function updateEngineLabel(eng) {
       var el = $("#mapEngine"); if (!el) return;
       el.hidden = false;
       el.classList.toggle("is-fallback", eng !== "kakao");
-      el.textContent = eng === "kakao" ? "지도 · 카카오맵" : eng === "ofm" ? "지도 · OpenFreeMap (카카오맵 도메인 등록 전 임시)" : "지도 엔진을 불러오지 못했어요";
+      el.textContent = eng === "kakao" ? "지도 · 카카오맵" : eng === "ofm" ? (isOverseasCity() ? "지도 · OpenFreeMap (해외 지도)" : "지도 · OpenFreeMap (카카오맵 도메인 등록 전 임시)") : "지도 엔진을 불러오지 못했어요";
     }
 
     // ---- boot map ----
@@ -238,7 +283,7 @@
       return top;
     }
     var initOpts = {
-      places: pinList(), center: state.city.center || [37.5665, 126.978], zoom: 11,
+      places: pinList(), center: state.city.center || [37.5665, 126.978], zoom: isOverseasCity() ? 12 : 11,
       kakaoKey: boot.kakaoKey, kakaoOk: boot.kakaoOk, ofmStyle: boot.ofmStyle,
       onSelect: function (slug) { selectPlace(slug, { fromMap: true }); },
       onReady: function (eng) { mapReady = true; updateEngineLabel(eng); if (state.places.length) { PintMap.fit(mapEl, state.places.slice(0, 36), { padding: mapPad() }); } if (state.selected) PintMap.select(mapEl, state.selected, {}); },
@@ -289,20 +334,39 @@
     window.addEventListener("resize", function () { applySnap(snapName); if (mapReady) PintMap.resize(mapEl); });
 
     // ---- controls render ----
+    function tabsForCity() {
+      return isOverseasCity()
+        ? [{ id: "all", label: "전체" }, { id: "attraction", label: "명소" }]
+        : [{ id: "all", label: "전체" }, { id: "dining", label: "맛집" }, { id: "attraction", label: "명소" }, { id: "cafe", label: "카페" }];
+    }
+    function CHIPS() {
+      var base = [{ id: "hot", label: "급상승" }, { id: "indoor", label: "실내" }, { id: "solo", label: "혼밥" }, { id: "date", label: "데이트" }, { id: "saved", label: "저장됨" }];
+      return cityDataSource() === "genrank" ? base : base.filter(function (c) { return c.id !== "hot"; });
+    }
     function renderControls() {
-      $$("[data-tab]", app).forEach(function (b) { var on = b.getAttribute("data-tab") === state.tab; b.classList.toggle("is-active", on); if (b.getAttribute("role") === "tab") b.setAttribute("aria-selected", on ? "true" : "false"); });
+      var tabs = tabsForCity();
+      if (tabs.every(function (t) { return t.id !== state.tab; })) state.tab = "all";
+      var tr = $("#tabRow");
+      if (tr) tr.innerHTML = tabs.map(function (t) { return '<button class="tab' + (state.tab === t.id ? " is-active" : "") + '" type="button" role="tab" data-tab="' + t.id + '" aria-selected="' + (state.tab === t.id) + '">' + t.label + "</button>"; }).join("");
+      var chips = CHIPS();
+      if (chips.every(function (c) { return c.id !== state.chip; })) state.chip = "";
+      var cr = $("#chipRow");
+      if (cr) cr.innerHTML = chips.map(function (c) { return '<button class="chip' + (state.chip === c.id ? " is-active" : "") + '" type="button" data-chip="' + c.id + '">' + c.label + "</button>"; }).join("");
       $$("[data-chip]", app).forEach(function (b) {
-        var on = b.getAttribute("data-chip") === state.chip; b.classList.toggle("is-active", on);
+        var on = b.getAttribute("data-chip") === state.chip;
+        if (b.parentNode && b.parentNode.id === "chipRow") return;
+        b.classList.toggle("is-active", on);
         if (b.getAttribute("data-chip") === "indoor" && state.weather && !state.weather.fallback) {
           var hint = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99, 71, 73, 75, 77, 85, 86].indexOf(state.weather.code) >= 0 || state.weather.pop >= 60 || state.weather.temp <= 2;
           b.classList.toggle("is-weather-hint", hint);
         }
       });
-      var sb = $("#sortBtn"); if (sb) sb.innerHTML = (state.sort === "distance" ? "거리순" : "트렌드순") + " " + ico("chevronDown", 14);
-      var mc = $("#mobileChips"); if (mc) mc.innerHTML = CHIPS().map(function (c) { return '<button class="chip' + (state.chip === c.id ? " is-active" : "") + '" type="button" data-chip="' + c.id + '">' + c.label + "</button>"; }).join("");
+      var sb = $("#sortBtn"); if (sb) sb.innerHTML = '<span id="sortLabel">' + sortLabel() + "</span> " + ico("chevronDown", 14);
+      var mc = $("#mobileChips"); if (mc) mc.innerHTML = chips.map(function (c) { return '<button class="chip' + (state.chip === c.id ? " is-active" : "") + '" type="button" data-chip="' + c.id + '">' + c.label + "</button>"; }).join("");
       var cb = $("#cityBtn"); if (cb) cb.innerHTML = (state.origin && state.radius ? "내 근처" : esc(state.city.name)) + " " + ico("chevronDown", 16);
+      var mb = $(".map-badge", app);
+      if (mb) mb.innerHTML = '<span class="mb-dot"></span>' + (isOverseasCity() ? "OpenStreetMap · 위키데이터" : cityDataSource() === "genrank" ? "GenRank.com" : "카카오맵 기준");
     }
-    function CHIPS() { return [{ id: "hot", label: "급상승" }, { id: "indoor", label: "실내" }, { id: "solo", label: "혼밥" }, { id: "date", label: "데이트" }, { id: "saved", label: "저장됨" }]; }
 
     // ---- list ----
     function skeleton(n) {
@@ -316,7 +380,7 @@
       var empty = $("#emptyState");
       if (!state.places.length) {
         list.innerHTML = ""; list.hidden = true; empty.hidden = false;
-        var ed = $("#emptyDesc"); if (ed) ed.textContent = state.chip === "saved" ? "저장(☆)한 장소가 아직 없어요. 마음에 드는 곳의 ☆를 눌러 보세요." : (state.q ? "‘" + state.q + "’에 맞는 장소가 없어요. 다른 검색어를 입력해 보세요." : "이 조건에 맞는 장소가 없어요. 필터를 초기화해 보세요.");
+        var ed = $("#emptyDesc"); if (ed) ed.textContent = state.chip === "saved" ? "저장(☆)한 장소가 아직 없어요. 마음에 드는 곳의 ☆를 눌러 보세요." : (state.q ? "‘" + state.q + "’에 맞는 장소가 없어요. 동네·역 이름(예: 김포 장기동, 구래역)으로 검색하면 카카오맵 실시간 검색으로 주변 장소를 찾아드려요." : "이 조건에 맞는 장소가 없어요. 필터를 초기화해 보세요.");
         if (isMobile() && snapName === "peek") applySnap("mid");
         return;
       }
@@ -357,6 +421,17 @@
 
     // ---- data load ----
     var reqSeq = 0;
+    function liveByTab(list, tab) {
+      if (!tab || tab === "all") return list;
+      var g = { dining: ["dining"], cafe: ["cafe", "study"], attraction: ["attractions", "cultural", "parks", "beaches", "camp"] }[tab] || [];
+      return list.filter(function (p) { return g.indexOf(p.catGroup) >= 0; });
+    }
+    function liveByChip(list, chip) {
+      if (!chip) return list;
+      var tag = { indoor: "실내", solo: "혼밥", date: "데이트" }[chip];
+      if (!tag) return [];
+      return list.filter(function (p) { return (p.tags || []).indexOf(tag) >= 0; });
+    }
     function loadPlaces(opts) {
       opts = opts || {};
       var seq = ++reqSeq;
@@ -367,11 +442,49 @@
       if (state.q) params.set("q", state.q);
       if (state.chip === "saved") params.set("saved", savedList().join(","));
       if (state.sort === "distance" && state.origin) { params.set("sort", "distance"); params.set("near", state.origin.lat + "," + state.origin.lon); }
-      return api("/api/places?" + params.toString()).then(function (d) {
+      var snapReq = api("/api/places?" + params.toString());
+      var liveReq = null;
+      if (state.q) {
+        var ex = new URLSearchParams(); ex.set("q", state.q); ex.set("tab", state.tab);
+        if (state.origin) { ex.set("lat", state.origin.lat); ex.set("lng", state.origin.lon); }
+        liveReq = api("/api/explore?" + ex.toString()).then(function (d) { state.live = d; state.liveMeta = d; return d; }).catch(function () { state.live = { places: [] }; return state.live; });
+      } else {
+        state.live = null; state.liveMeta = null;
+        if (state.origin) {
+          var nk = Math.round(state.origin.lat * 200) / 200 + "," + Math.round(state.origin.lon * 200) / 200;
+          if (!state.nearby || state.nearby.key !== nk || state.nearby.tab !== state.tab) {
+            var nb = new URLSearchParams(); nb.set("lat", state.origin.lat); nb.set("lng", state.origin.lon); nb.set("tab", state.tab);
+            liveReq = api("/api/nearby?" + nb.toString()).then(function (d) { state.nearby = { key: nk, tab: state.tab, places: d.places || [] }; return d; }).catch(function () { state.nearby = { key: nk, tab: state.tab, places: [] }; });
+          }
+        } else { state.nearby = null; }
+      }
+      return Promise.all([snapReq, liveReq || Promise.resolve()]).then(function (res) {
         if (seq !== reqSeq) return;
-        var places = d.places || [];
+        var d = res[0] || {};
+        var places = (d.places || []).slice();
+        var live = state.q ? ((state.live && state.live.places) || []) : ((state.nearby && state.nearby.places) || []);
+        if (state.q) live = liveByTab(live, state.tab);
+        live = liveByChip(live, state.chip);
+        var seen = {};
+        places.forEach(function (p) { if (p.kakaoId) seen[p.kakaoId] = 1; });
+        live = live.filter(function (p) { return !p.kakaoId || !seen[p.kakaoId]; });
         if (state.radius && state.origin) places = places.filter(function (p) { return haversine(state.origin.lat, state.origin.lon, p.lat, p.lon) <= state.radius; });
-        state.places = places;
+        if (state.radius && state.origin) live = live.filter(function (p) { return haversine(state.origin.lat, state.origin.lon, p.lat, p.lon) <= state.radius; });
+        var merged = places.concat(live);
+        if (state.sort === "distance" && state.origin) {
+          merged.forEach(function (p) { p._d = haversine(state.origin.lat, state.origin.lon, p.lat, p.lon); });
+          merged.sort(function (a, b) { return a._d - b._d; });
+          merged.forEach(function (p) { if (p.distanceKm == null) p.distanceKm = Math.round(p._d * 10) / 10; });
+        }
+        state.places = merged;
+        state.liveCount = live.length;
+        var lf = $("#listFoot");
+        if (lf) {
+          var ed = (boot.meta && boot.meta.edition) || "";
+          if (state.q) lf.textContent = "실시간 검색: 카카오맵 Local · AI 실측: GenRank.com" + (ed ? " · " + ed : "");
+          else if (state.origin) lf.textContent = "내 주변 실시간: 카카오맵 Local · AI 실측: GenRank.com" + (ed ? " · " + ed : "");
+          else lf.textContent = (cityDataSource() === "overseas" ? "해외 장소: 위키데이터·위키백과 공개 데이터 · 카카오 상세 미지원 · 출처: GenRank.com" : cityDataSource() === "genrank" ? "출처: GenRank.com · " + ed + " · 방법론 v" + ((boot.meta && boot.meta.methodology) || "7.2") : "카카오맵 기준 인기 장소 · AI 실측 없는 지역 · 출처: GenRank.com") + (ed && cityDataSource() !== "genrank" ? " · " + ed : "");
+        }
         renderList(); updateMap();
       }).catch(function () {
         if (seq !== reqSeq) return;
@@ -392,7 +505,35 @@
     function openSheet(id) { var s = $(id); if (s) s.hidden = false; }
     function closeSheets() { $$(".overlay-sheet", app).forEach(function (s) { s.hidden = true; }); }
     $$(".overlay-sheet", app).forEach(function (s) { s.addEventListener("click", function (e) { if (e.target === s) closeSheets(); }); });
-    var cb = $("#cityBtn"); if (cb) cb.addEventListener("click", function () { openSheet("#citySheet"); });
+    // region picker: group tabs(서울/경기·인천/지방/해외) + search filter
+    var citySheetSearch = $("#citySheetSearch"), cityClear = $("#citySheetClear");
+    var activeGroup = (state.city && state.city.group) || "local";
+    function applyCityFilter() {
+      var cq = ((citySheetSearch && citySheetSearch.value) || "").trim().toLowerCase();
+      var cells = $$("#cityGrid .city-cell");
+      var shown = 0;
+      cells.forEach(function (cell) {
+        var g = cell.getAttribute("data-group");
+        var hay = cell.getAttribute("data-search") || "";
+        var ok = cq ? hay.indexOf(cq) >= 0 : g === activeGroup;
+        cell.hidden = !ok; if (ok) shown++;
+      });
+      var empty = $("#cityEmpty"); if (empty) empty.hidden = shown > 0;
+      $$(".city-group-tab").forEach(function (b) { b.classList.toggle("is-active", !cq && b.getAttribute("data-city-group") === activeGroup); });
+    }
+    if (citySheetSearch) {
+      citySheetSearch.addEventListener("input", function () { if (cityClear) cityClear.hidden = !citySheetSearch.value; applyCityFilter(); });
+      if (cityClear) cityClear.addEventListener("click", function () { citySheetSearch.value = ""; cityClear.hidden = true; applyCityFilter(); citySheetSearch.focus(); });
+    }
+    $$(".city-group-tab").forEach(function (b) {
+      b.addEventListener("click", function () { activeGroup = b.getAttribute("data-city-group"); if (citySheetSearch) { citySheetSearch.value = ""; if (cityClear) cityClear.hidden = true; } applyCityFilter(); });
+    });
+    applyCityFilter();
+    var cb = $("#cityBtn"); if (cb) cb.addEventListener("click", function () {
+      activeGroup = (state.city && state.city.group) || "local";
+      if (citySheetSearch) { citySheetSearch.value = ""; if (cityClear) cityClear.hidden = true; }
+      applyCityFilter(); openSheet("#citySheet");
+    });
     var csc = $("#citySheetClose"); if (csc) csc.addEventListener("click", closeSheets);
     var ssc = $("#sortSheetClose"); if (ssc) ssc.addEventListener("click", closeSheets);
     var sb = $("#sortBtn"); if (sb) sb.addEventListener("click", function () { openSheet("#sortSheet"); });
@@ -405,12 +546,12 @@
     }
     function setCity(slug) {
       var c = cityObj(slug); if (!c) return;
-      state.city = c; state.origin = null; state.radius = null; state.q = ""; state.selected = null;
-      var inp = $("#mapSearchInput"); if (inp) { inp.value = ""; $("#mapSearchClear").hidden = true; }
+      state.city = c; state.origin = null; state.radius = null; state.q = ""; state.selected = null; state.live = null; state.nearby = null; state.liveMeta = null;
       try { var u = new URL(location.href); u.searchParams.set("city", slug); u.searchParams.delete("tab"); u.searchParams.delete("chip"); history.replaceState(null, "", u.pathname + "?" + u.searchParams.toString()); } catch (e) {}
+      state.weather = null;
+      if (window.PintMap && mapReady) PintMap.moveTo(mapEl, c.center[0], c.center[1], c.overseas ? 12 : 11);
       renderControls(); loadPlaces();
       api("/api/weather?city=" + encodeURIComponent(slug)).then(function (d) { if (d && d.weather) { state.weather = d.weather; updateWeatherChip(); renderControls(); } }).catch(function () {});
-      if (mapReady && window.PintMap) PintMap.moveTo(mapEl, c.center[0], c.center[1], 11);
     }
     function requestLocation(then) {
       if (!navigator.geolocation) { toast("이 브라우저에서는 위치를 쓸 수 없어요."); if (then) then(null); return; }
@@ -426,6 +567,11 @@
         if (then) then(null);
       }, { timeout: 8000, maximumAge: 60000 });
     }
+    function nearestCity(origin) {
+      var best = cities[0], bd = 99999;
+      cities.forEach(function (c) { if (!c.center) return; var d = haversine(origin.lat, origin.lon, c.center[0], c.center[1]); if (d < bd) { bd = d; best = c; } });
+      return { city: best, km: bd };
+    }
     function cycleRadius() {
       if (!state.origin) return;
       if (!state.radius) state.radius = 1; else if (state.radius === 1) state.radius = 3; else state.radius = null;
@@ -436,25 +582,39 @@
         PintMap.moveTo(mapEl, state.origin.lat, state.origin.lon, state.radius === 3 ? 11 : state.radius === 1 ? 13 : 11);
       }
       renderControls(); loadPlaces();
-      toast(state.radius ? "내 위치 반경 " + state.radius + "km" : "도시 전체 보기");
+      toast(state.radius ? "내 위치 반경 " + state.radius + "km · 실시간 주변 검색" : "내 위치 주변 실시간 검색");
     }
     var locateBtn = $("#locateBtn");
     if (locateBtn) locateBtn.addEventListener("click", function () {
-      if (state.origin) cycleRadius(); else requestLocation(function () { cycleRadius(); });
+      if (state.origin) { cycleRadius(); return; }
+      requestLocation(function (origin) {
+        if (!origin) return;
+        var near = nearestCity(origin);
+        var curKm = state.city && state.city.center ? haversine(origin.lat, origin.lon, state.city.center[0], state.city.center[1]) : 0;
+        if (near.city && curKm > 25 && near.city.slug !== state.city.slug) {
+          setCity(near.city.slug);
+          if (window.PintMap && mapReady) { PintMap.setUser(mapEl, origin.lat, origin.lon); }
+          state.origin = origin; state.radius = 1; state.sort = "distance";
+          renderControls(); loadPlaces();
+          toast(near.city.name + " 기준 · 내 위치 반경 1km 실시간 검색");
+        } else {
+          cycleRadius();
+        }
+      });
     });
     var nearBtn = $("#nearMeBtn"); if (nearBtn) nearBtn.addEventListener("click", function () {
       requestLocation(function (origin) {
         if (!origin) return;
-        var best = cities[0], bd = 99999;
-        cities.forEach(function (c) { if (!c.center) return; var d = haversine(origin.lat, origin.lon, c.center[0], c.center[1]); if (d < bd) { bd = d; best = c; } });
+        var best = nearestCity(origin).city;
         closeSheets(); setCity(best.slug);
-        if (window.PintMap && mapReady) { PintMap.setUser(mapEl, origin.lat, origin.lon); PintMap.moveTo(mapEl, origin.lat, origin.lon, 12); }
-        state.radius = 3; state.sort = "distance"; renderControls(); loadPlaces();
-        toast(best.name + " · 내 위치 반경 3km");
+        state.origin = origin; state.sort = "distance"; state.radius = null;
+        if (window.PintMap && mapReady) { PintMap.setUser(mapEl, origin.lat, origin.lon); }
+        renderControls(); loadPlaces();
+        toast(best.name + " · 내 위치 주변 실시간 검색");
       });
     });
 
-    // search input
+    // search input — snapshot filter + real-time Kakao Local explore (merged in loadPlaces)
     var si = $("#mapSearchInput");
     if (si) {
       var st = null;
@@ -463,7 +623,7 @@
         clearTimeout(st); st = setTimeout(function () { state.q = si.value.trim(); loadPlaces({ skeleton: false }); }, 260);
       });
       si.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); if (typeof window.__openSearchOverlay === "function") window.__openSearchOverlay(si.value.trim()); } });
-      var sc = $("#mapSearchClear"); if (sc) sc.addEventListener("click", function () { si.value = ""; sc.hidden = true; state.q = ""; loadPlaces({ skeleton: false }); si.focus(); });
+      var sc = $("#mapSearchClear"); if (sc) sc.addEventListener("click", function () { si.value = ""; sc.hidden = true; state.q = ""; state.live = null; state.liveMeta = null; loadPlaces({ skeleton: false }); si.focus(); });
     }
     function updateWeatherChip() {
       var el = $("#weatherChipMap"); if (!el || !state.weather) return;
@@ -480,7 +640,7 @@
 
     // empty reset
     var er = $("#emptyReset"); if (er) er.addEventListener("click", function (e) {
-      state.tab = "all"; state.chip = ""; state.q = ""; if (si) { si.value = ""; $("#mapSearchClear").hidden = true; }
+      state.tab = "all"; state.chip = ""; state.q = ""; state.live = null; state.liveMeta = null; if (si) { si.value = ""; $("#mapSearchClear").hidden = true; }
       renderControls(); loadPlaces();
     });
 
@@ -493,30 +653,54 @@
   function initSearchOverlay() {
     var ov = $("#searchOverlay"); if (!ov) return;
     var input = $("#searchOverlayInput"), body = $("#searchOverlayBody"), closeBtn = $("#searchOverlayClose");
-    var timer = null;
+    var timer = null, seq = 0;
+    var HINT = '<p class="search-hint">서울·김포·부산·제주 등 전국 28개 도시와 도쿄·파리 같은 해외 도시의 장소를 찾아볼 수 있어요. 동네·역 이름(김포 장기동, 구래역)을 입력하면 카카오맵 실시간 검색으로 주변 장소도 함께 보여드려요.</p>';
     function open(q) {
       ov.hidden = false; document.body.classList.add("no-scroll");
       input.value = q || "";
       setTimeout(function () { input.focus(); }, 30);
-      if (q) doSearch(); else body.innerHTML = '<p class="search-hint">서울·부산·제주 등 전국 1,001곳의 트렌드 장소를 찾아볼 수 있어요. 동네(성수, 해운대)나 카테고리(카페, 맛집, 실내)로도 찾아보세요.</p>';
+      if (q) doSearch(); else body.innerHTML = HINT;
     }
     function close() { ov.hidden = true; document.body.classList.remove("no-scroll"); }
     window.__openSearchOverlay = open;
+    function liveItem(p) {
+      var href = placeHref(p);
+      var meta = [p.cityName, p.hood || p.catShort, p.categoryName || "카카오맵 실시간 검색"].filter(Boolean).join(" · ");
+      return '<a class="sr-item" href="' + esc(href) + '"><span class="sr-thumb" data-thumb="' + esc(p.slug) + '"><span class="thumb-fallback">' + ico(catIcon(p), 20) + '</span><img alt="" hidden></span>' +
+        '<span class="sr-info"><strong>' + esc(p.name) + ' <span class="badge badge-live">실시간</span></strong><span>' + esc(meta) + (p.distanceKm != null ? " · " + p.distanceKm + "km" : "") + "</span></span></a>";
+    }
     function doSearch() {
       var q = input.value.trim();
-      if (!q) { body.innerHTML = '<p class="search-hint">장소 이름, 동네, 도시, 카테고리(카페·맛집·실내)를 입력해 보세요.</p>'; return; }
+      if (!q) { body.innerHTML = HINT; return; }
+      var my = ++seq;
       body.innerHTML = '<div class="sr-loading"><span class="spinner"></span>찾는 중…</div>';
-      api("/api/search?q=" + encodeURIComponent(q)).then(function (d) {
-        if (input.value.trim() !== q) return;
-        if (!d.places || !d.places.length) { body.innerHTML = '<div class="sr-empty">‘' + esc(q) + '’에 맞는 곳이 없어요. 동네 이름이나 카테고리로 다시 찾아보세요.</div>'; return; }
-        body.innerHTML = d.places.map(function (p) {
-          return '<a class="sr-item" href="/place/' + encodeURIComponent(p.slug) + '"><span class="sr-thumb" data-thumb="' + esc(p.slug) + '"><span class="thumb-fallback">' + ico(catIcon(p), 20) + '</span><img alt="" hidden></span>' +
-            '<span class="sr-info"><strong>' + esc(p.name) + " " + badgeHtml(p) + "</strong><span>" + esc(p.cityName) + (p.hood ? " · " + esc(p.hood) : "") + " · " + esc(p.catShort) + " · AI 6곳 중 " + p.mentions + "곳</span></span></a>";
-        }).join("");
+      var a = api("/api/search?q=" + encodeURIComponent(q)).catch(function () { return { places: [] }; });
+      var b = api("/api/explore?q=" + encodeURIComponent(q)).catch(function () { return { places: [] }; });
+      Promise.all([a, b]).then(function (res) {
+        if (my !== seq || input.value.trim() !== q) return;
+        var snap = (res[0] && res[0].places) || [];
+        var live = (res[1] && res[1].places) || [];
+        var seen = {}; snap.forEach(function (p) { if (p.kakaoId) seen[p.kakaoId] = 1; });
+        live = live.filter(function (p) { return !p.kakaoId || !seen[p.kakaoId]; });
+        var html = "";
+        if (snap.length) {
+          html += '<div class="sr-group-title">핀트 GenRank 실측 장소 <em>' + snap.length + "곳</em></div>";
+          html += snap.map(function (p) {
+            return '<a class="sr-item" href="' + esc(placeHref(p)) + '"><span class="sr-thumb" data-thumb="' + esc(p.slug) + '"><span class="thumb-fallback">' + ico(catIcon(p), 20) + '</span><img alt="" hidden></span>' +
+              '<span class="sr-info"><strong>' + esc(p.name) + " " + badgeHtml(p) + " " + srcBadge(p) + "</strong><span>" + esc(p.cityName) + (p.hood ? " · " + esc(p.hood) : "") + " · " + esc(p.catShort) + " · " + esc(placeSub(p)) + "</span></span></a>";
+          }).join("");
+        }
+        if (live.length) {
+          var reg = res[1].regionLabel ? " · " + esc(res[1].regionLabel) : "";
+          html += '<div class="sr-group-title sr-group-live">카카오맵 실시간 검색 <em>' + live.length + "곳" + reg + "</em></div>";
+          html += live.slice(0, 24).map(liveItem).join("");
+        }
+        if (!html) html = '<div class="sr-empty">‘' + esc(q) + '’에 맞는 곳이 없어요. 동네·역 이름이나 카테고리(카페, 맛집)로 다시 찾아보세요.</div>';
+        body.innerHTML = html;
         observeThumbs(body);
-      }).catch(function () { body.innerHTML = '<div class="sr-empty">검색에 실패했어요. 잠시 후 다시 시도해 주세요.</div>'; });
+      });
     }
-    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(doSearch, 220); });
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(doSearch, 240); });
     closeBtn.addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) close(); });
     $$("#searchOpenBtn, #homeSearchBtn").forEach(function (b) { b.addEventListener("click", function () { open(""); }); });
@@ -692,7 +876,7 @@
     if (mapEl && window.PintMap && boot.places && boot.city) {
       var cityMap = boot.places.slice(0, 120);
       PintMap.init(mapEl, {
-        places: cityMap, center: boot.city.center || [37.5665, 126.978], zoom: 11,
+        places: cityMap, center: boot.city.center || [37.5665, 126.978], zoom: boot.city && boot.city.overseas ? 12 : 11,
         kakaoKey: boot.kakaoKey, kakaoOk: boot.kakaoOk, ofmStyle: boot.ofmStyle,
         onSelect: function (slug) { if (slug) location.href = "/place/" + encodeURIComponent(slug); },
         onReady: function () { PintMap.fit(mapEl, cityMap, { padding: { top: 40, right: 30, bottom: 40, left: 30 } }); },

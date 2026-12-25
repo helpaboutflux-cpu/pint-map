@@ -85,9 +85,17 @@ def card(name, kicker, title, sub, chips=None, big_number=None):
 def main():
     m = SNAP["meta"]
     c = m["counts"]
-    card("home.png", "AI 6곳이 고른 근처 추천", "지금 핀 찍힌 트렌드 지도", f"전국 11개 도시 {c['places']}곳 · AI 합의와 주간 변동을 지도에서", ["급상승 ▲ / NEW", "Open-Meteo 날씨", "카카오맵 장소 상세"], None)
+    dc = c.get("domesticCities", 11)
+    oc = c.get("overseasCities", 0)
+    card("home.png", "AI 6곳이 고른 근처 추천", "지금 핀 찍힌 트렌드 지도", f"국내 {dc}개 도시 · 해외 {oc}개 도시 {c['places']}곳 · AI 합의와 주간 변동을 지도에서", ["김포 포함 전국", "해외 도시", "카카오맵 장소 상세"], None)
     for city in SNAP["cities"]:
-        card(f"city-{city['slug']}.png", "도시별 트렌드 지도", f"{city['name']} 트렌드 지도", f"AI 6곳이 꼽은 {city['name']}의 뜨는 장소를 지도와 순위로", [city.get("fullName", city["name"]), f"{city['count']}곳"], city["count"])
+        src = city.get("dataSource", "genrank")
+        if src == "wikidata":
+            card(f"city-{city['slug']}.png", "해외 도시 · 위키백과 기준", f"{city['name']} 여행 명소", f"{city.get('fullName', city['name'])} · 위키데이터·위키백과 실제 좌표 명소", ["해외 · 카카오 상세 미지원", f"{city['count']}곳"], city["count"])
+        elif src == "kakao":
+            card(f"city-{city['slug']}.png", "카카오맵 기준 지역 지도", f"{city['name']} 인기 장소", f"카카오맵에서 찾은 {city['name']}의 실제 맛집·카페·명소", [city.get("fullName", city["name"]), f"{city['count']}곳"], city["count"])
+        else:
+            card(f"city-{city['slug']}.png", "도시별 트렌드 지도", f"{city['name']} 트렌드 지도", f"AI 6곳이 꼽은 {city['name']}의 뜨는 장소를 지도와 순위로", [city.get("fullName", city["name"]), f"{city['count']}곳"], city["count"])
     card("about.png", "소개", "핀트는 어떻게 작동하나", "GenRank.com 실측 추천 · 캐시·폴백 · 0원 운영 구조", ["출처: GenRank.com", f"질문 {c['questions']}개", f"인용 {c['citations']}건"], None)
     card("place.png", "장소 상세", "왜 지금 뜨는지까지", "AI 합의·주간 변동·인용 출처와 카카오맵 영업·메뉴·로드뷰", ["출처: GenRank.com", "카카오맵 상세"], None)
     print("OG cards written:", len(os.listdir(OUT)))

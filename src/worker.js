@@ -5,10 +5,10 @@ import {
 } from "./lib/data.js";
 import { checkLatestWeek } from "./lib/genrank.js";
 import { getCityWeather } from "./lib/weather.js";
-import { getKakaoPlace, cardFromDetail, isKakaoDomainOk } from "./lib/kakao.js";
+import { getKakaoPlace, cardFromDetail, isKakaoDomainOk, searchExplore, searchNearby } from "./lib/kakao.js";
 import {
   renderHome, renderMap, renderCity, renderPlace, renderTrends, renderSaved, renderAbout, render404,
-  renderRobots, renderSitemap, setKakaoOk,
+  renderRobots, renderSitemap, setKakaoOk, renderKakaoPlace,
 } from "./lib/render.js";
 
 const HTML_HEADERS = {
@@ -60,11 +60,13 @@ export default {
       // ---------- API ----------
       if (rawPath === "/api/health") {
         return json({
-          ok: true, service: "pint-map", name: "Pint", version: 1,
+          ok: true, service: "pint-map", name: "Pint", version: 2,
           week_start: snapshot.meta.week_start, prev_week_start: snapshot.meta.prev_week_start,
           edition: snapshot.meta.edition_label, methodology: snapshot.meta.methodology_version,
           counts: snapshot.meta.counts, cities: snapshot.cities.length,
+          cityGroups: snapshot.cities.reduce((a, c) => { a[c.group || "local"] = (a[c.group || "local"] || 0) + 1; return a; }, {}),
           kakaoJsKeyPresent: true, kakaoDomainOk: kakaoOk, velomapsApi: "https://velomaps-api.helpaboutflux.workers.dev",
+          explore: ["/api/explore?q=", "/api/nearby?lat=&lng="],
         });
       }
       if (rawPath === "/api/places") {
@@ -94,6 +96,20 @@ export default {
         const list = searchPlaces(snapshot, q, 30);
         return json({ q, count: list.length, places: list.map((p) => compactPlace(p)) });
       }
+      if (rawPath === "/api/explore") {
+        const d = await searchExplore(env, snapshot, {
+          q: url.searchParams.get("q") || "", lat: url.searchParams.get("lat"), lon: url.searchParams.get("lng") || url.searchParams.get("lon"),
+          tab: validTab(url.searchParams.get("tab")),
+        });
+        return json(d);
+      }
+      if (rawPath === "/api/nearby") {
+        const d = await searchNearby(env, snapshot, {
+          lat: url.searchParams.get("lat"), lon: url.searchParams.get("lng") || url.searchParams.get("lon"),
+          radius: url.searchParams.get("radius"), tab: validTab(url.searchParams.get("tab")),
+        });
+        return json(d);
+      }
       if (rawPath === "/api/weather") {
         const cityParam = url.searchParams.get("city") || "seoul";
         const city = cityOf(snapshot, cityParam) || cityOf(snapshot, "seoul");
@@ -102,23 +118,26 @@ export default {
       }
       if (rawPath === "/api/cards") {
         const slugs = parseSlugs(url.searchParams.get("slugs"));
-        const cards = [];
-        for (const slug of slugs) {
+        const cards = await Promise.all(slugs.map(async (slug) => {
           const p = placeBySlug(snapshot, slug);
-          if (!p) { cards.push({ slug, ok: false, error: "NOT_FOUND" }); continue; }
-          if (!p.kakao) { cards.push({ slug, ok: false, noKakao: true }); continue; }
-          const kd = await getKakaoPlace(env, p.kakao.id, 3500);
-          cards.push(cardFromDetail(slug, kd));
-        }
+          const liveKid = !p && /^kakao-(\d+)$/.test(slug) ? slug.slice(6) : null;
+          if (!p && !liveKid) return { slug, ok: false, error: "NOT_FOUND" };
+          const kid = p ? (p.kakao ? p.kakao.id : null) : liveKid;
+          if (!kid) return { slug, ok: false, noKakao: true };
+          const kd = await getKakaoPlace(env, kid, 3500);
+          return cardFromDetail(slug, kd);
+        }));
         return json({ count: cards.length, cards });
       }
       if (rawPath === "/api/place-detail") {
         const slug = url.searchParams.get("slug") || "";
         const p = placeBySlug(snapshot, slug);
-        if (!p) return json({ ok: false, error: "NOT_FOUND" }, 404);
-        if (!p.kakao) return json({ slug: p.slug, ok: false, error: "NO_KAKAO_MATCH", name: p.name, cityName: p.cityName });
-        const kd = await getKakaoPlace(env, p.kakao.id, 5000);
-        return json({ slug: p.slug, ok: !!kd.ok, kakaoId: p.kakao.id, kakao: kd, card: cardFromDetail(p.slug, kd), error: kd.ok ? null : kd.error });
+        const liveKid = !p && /^kakao-(\d+)$/.test(slug) ? slug.slice(6) : null;
+        if (!p && !liveKid) return json({ ok: false, error: "NOT_FOUND" }, 404);
+        const kid = p ? (p.kakao ? p.kakao.id : null) : liveKid;
+        if (!kid) return json({ slug: p.slug, ok: false, error: "NO_KAKAO_MATCH", name: p.name, cityName: p.cityName });
+        const kd = await getKakaoPlace(env, kid, 5000);
+        return json({ slug: p ? p.slug : slug, ok: !!kd.ok, kakaoId: kid, kakao: kd, card: cardFromDetail(p ? p.slug : slug, kd), error: kd.ok ? null : kd.error });
       }
 
       // ---------- pages ----------
@@ -160,6 +179,18 @@ export default {
       if (mPlace) {
         let slug;
         try { slug = decodeURIComponent(mPlace[1]); } catch { return html(render404({ snap: snapshot }), 404); }
+        // Live Kakao Local search place (from /api/explore · /api/nearby): /place/kakao-{kakaoId}
+        const mLive = slug.match(/^kakao-(\d+)$/);
+        if (mLive) {
+          const kid = mLive[1];
+          const [freshness, kd] = await Promise.all([getFreshness(), getKakaoPlace(env, kid, 4500)]);
+          if (!kd || !kd.ok) return html(render404({ snap: snapshot }), 404);
+          return html(renderKakaoPlace({
+            snap: snapshot, kid, kd, freshness, simQuery,
+            lat: parseNear(`${url.searchParams.get("lat")},${url.searchParams.get("lon")}`)?.lat ?? null,
+            lon: parseNear(`${url.searchParams.get("lat")},${url.searchParams.get("lon")}`)?.lon ?? null,
+          }));
+        }
         const place = placeBySlug(snapshot, slug) || snapshot.places.find((p) => p.id === slug);
         if (!place) return html(render404({ snap: snapshot }), 404);
         const [freshness, kd] = await Promise.all([

@@ -1,6 +1,6 @@
 # 핀트 (Pint) — 지금 핀 찍힌 트렌드 지도
 
-GenRank.com이 매주 실제로 측정한 **AI 6곳의 추천과 인용 출처**를 바탕으로, 내 주변과 전국 11개 도시의 **지금 뜨는 장소를 지도에서 바로 찾고 결정·저장·길찾기까지 이어서 하는** 트렌드 지도 웹 서비스입니다. 네이버지도처럼 풀스크린 지도 + 상단 검색/칩 + 하단 드래그 바텀시트(모바일) / 좌측 슬림 패널 + 우측 지도(데스크톱) 구조에 **주황 `#F97316`** 포인트를 씁니다.
+GenRank.com이 매주 실제로 측정한 **AI 6곳의 추천과 인용 출처**를 바탕으로, 내 주변과 **국내 28개 도시 + 해외 12개 도시(40개 지역)**의 **지금 뜨는 장소를 지도에서 바로 찾고 결정·저장·길찾기까지 이어서 하는** 트렌드 지도 웹 서비스입니다. 도시 스냅샷 밖의 동네·역을 검색하거나 내 위치를 누르면 **카카오맵 실시간 검색**(`/api/explore`, `/api/nearby`)으로 주변 실제 장소를 즉시 보여 줍니다. 네이버지도처럼 풀스크린 지도 + 상단 검색/칩 + 하단 드래그 바텀시트(모바일) / 좌측 슬림 패널 + 우측 지도(데스크톱) 구조에 **주황 `#F97316`** 포인트를 씁니다.
 
 - **라이브**: https://pint-map.helpaboutflux.workers.dev
 - **저장소**: https://github.com/helpaboutflux-cpu/pint-map
@@ -17,9 +17,24 @@ GenRank.com이 매주 실제로 측정한 **AI 6곳의 추천과 인용 출처**
 | **탐색 탭** | `/` (모바일 홈) | 위 항목 참고 |
 | **저장됨 탭** | `/saved` | ☆ 저장한 곳 / 다녀옴 스탬프 찍은 곳 (localStorage `pint.v1` 전용, 서버 전송 없음) |
 | **트렌드 탭** | `/trends` | 지난주 대비 새로 진입(`NEW`)·순위 상승(`▲N`)한 곳 모음. `/trends?theme=christmas`는 크리스마스 명소 TOP 10 |
-| **도시별 페이지** | `/city/{key}` (SSR) | 11개 도시(서울·부산·제주·대구·인천·대전·강릉·경주·전주·여수·수원) 개별 SSR 페이지 + 도시 OG 이미지 + 지도 + 상위 40곳 |
+| **도시별 페이지** | `/city/{key}` (SSR) | **40개 지역 개별 SSR 페이지** + 도시 OG 이미지 + 지도 + 상위 40곳. 도시 선택기는 **권역 탭(서울 / 경기·인천 / 지방 / 해외) + 지역 검색 입력창** |
+| **실시간 동네 검색** | `/api/explore?q=김포 장기동` · `/api/nearby?lat=&lng=` | 카카오맵 Local 키워드·주변 카테고리 검색(10분 캐시). 지도 검색창·홈 검색·`내 위치` 버튼에서 호출되고, 결과는 `/place/kakao-{id}` 실시간 상세로 이어짐 |
 | **소개** | `/about` (SSR) | 작동 방식, 데이터 출처, API 경로, 캐시·폴백 정책, 0원 운영 구조 |
-| **기타** | `/robots.txt`, `/sitemap.xml`, `/api/*` | 크롤링·색인(장소 1,001 + 도시 11 + 홈/지도/트렌드/소개 = 1,016 URL), JSON API |
+| **기타** | `/robots.txt`, `/sitemap.xml`, `/api/*` | 크롤링·색인(장소 1,947 + 도시 40 + 홈/지도/트렌드/소개 = 1,991 URL), JSON API |
+
+## 지역 확장 (김포 최우선 + 전국 + 해외) — 데이터 출처 정직성 규칙
+
+| 구분 | 도시 | 장소 수 | 점수·순위 | 장소 데이터 출처 |
+| --- | --- | --- | --- | --- |
+| **GenRank 실측 (기존 11개)** | 서울·부산·제주·대구·인천·대전·강릉·경주·전주·여수·수원 | 1,001곳 | AI 6곳 합의 점수 · 주간 변동(NEW/▲) | 기존 스냅샷(그대로 유지) |
+| **GenRank 실측 (신규 16개)** | **김포**·고양·일산·성남·분당·용인·부천·화성·동탄·하남·파주·안양·평촌·남양주·다산·울산·창원·청주·천안·포항·춘천 | 622곳 | AI 6곳 합의 점수 · 주간 변동(NEW/▲) — `/questions/places-cafes|dining|study-cafes|campsites--{region}` 실측 | GenRank 결과 → 카카오맵 장소 매칭(좌표·주소·전화·place ID) |
+| **카카오맵 기준 (1개)** | 속초 (GenRank 지역 질문 없음) | 51곳 | **AI 점수 없음** | 카카오맵 실제 장소 검색(맛집·카페·명소·스터디카페) |
+| **해외 (12개)** | 도쿄·오사카·후쿠오카·교토·타이베이·방콕·다낭·싱가포르·홍콩·파리·런던·뉴욕 | 274곳 | **장소별 AI 점수 없음.** 도시 단위 GenRank 해외 여행 질문 실측(여행하기 가장 좋은 도시는? 등)만 그대로 표기 | 위키데이터(관광지·박물관·공원, 한국어 위키백과 문서·좌표) — 언어판 문서 수 순 |
+
+- 없는 점수는 절대 지어내지 않습니다. 카카오맵 기준·해외 장소에는 `source: "kakao" | "overseas"`가 붙고 UI에 `카카오맵 기준`·`해외 · 위키` 배지와 안내 문구가 분리 표시됩니다.
+- 해외 도시는 지도가 자동으로 **OpenFreeMap(MapLibre GL)**으로 전환됩니다(카카오맵 타일은 한국 전용). 해외 장소 상세는 빈 카카오 정보 칸 대신 **`해외 장소 · 카카오 상세 미지원`** 안내와 **위키백과 원문 링크 · Google Maps 길찾기**를 기본 버튼으로 보여 줍니다.
+- 실시간 검색 결과는 `source: "kakao", live: true`로 표시되고 `카카오맵 실시간 검색` 배지가 붙습니다. 영업시간·전화·주소·사진은 기존 `velomaps-api`/panel3 정규화 경로를 그대로 사용합니다.
+- 확장 빌드: `scripts/expand_genrank.py`(지역 질문 조회·수집) → `scripts/build_expansion.py`(합의·주간 변동·카카오 매칭·속초 풀) → `scripts/build_overseas.py`(해외 도시: GenRank 해외 질문 + Wikidata) → `scripts/apply_expansion.py`(base 스냅샷에 병합, 멱등).
 
 ## 데이터 — GenRank.com API v2
 
@@ -30,6 +45,8 @@ GenRank.com이 매주 실제로 측정한 **AI 6곳의 추천과 인용 출처**
 | AI 응답·엔티티·인용 출처 | `GET /api/v2/questions/{slug}/results?language=ko` | 질문 85개 · 응답 6개씩 · 엔티티별 인용 집계 (`srcs`, `cites`) |
 | 도시 날씨 | `https://api.open-meteo.com/v1/forecast` | 키 없음 · 30분 Cache API. 비/눈/강수확률 ≥60% 또는 ≤2°면 `실내` 칩 강조 |
 | 카카오 장소 상세 | `velomaps-api /place?id={kakaoPlaceId}` | `place.map.kakao.com/places/panel3/{id}` 서버 프록시 · 6시간 Cache API |
+| 실시간 동네·주변 검색 | `dapi.kakao.com/v2/local/search/{keyword,category}.json` | Worker `/api/explore`·`/api/nearby`가 호출 · 공개 JS 키 + KA 헤더 · 10분 Cache API |
+| 해외 도시 명소 | `query.wikidata.org/sparql` + 한국어 위키백과 | 빌드 시 수집 · 실제 좌표·문서만 · 점수 없음 |
 
 - **AI 6곳 패널**(실측 그대로): Claude Haiku 5.5, Gemini 3.5 Flash-Lite, GPT-6 Luna, Google AI Overviews, Naver AI Tab, Naver AI Briefing.
 - **합의 점수**(핀트 내부 정렬 기준, 공식 순위 아님) = `언급한 AI 수 × 10 + 1순위 수 × 15 − 평균 순위`.
@@ -128,5 +145,8 @@ printf '%s' "$GENRANK_API_KEY" | CLOUDFLARE_API_TOKEN=... node node_modules/wran
 - Worker 이름 `pint-map`, `workers_dev = true`, Static Assets `public/` (`ASSETS` 바인딩), `compatibility_date = "2026-05-03"`.
 - **알려진 제한**
   - 카카오맵 JS SDK 타일은 `https://pint-map.helpaboutflux.workers.dev`를 Kakao Developers 앱 `Velo Maps`의 Web 플랫폼 도메인에 등록해야 켜집니다. 등록 전에는 OpenFreeMap 폴백으로 동작하며, 등록하면 Worker의 도메인 확인이 1시간 안에 자동 전환합니다.
-  - 카카오 Local 매칭은 1,001곳 중 576곳(57.5%)입니다. 미매칭 장소는 “카카오 상세 정보 미확인”으로 표시됩니다.
+  - 카카오 Local 매칭은 전체 1,947곳 중 1,248곳입니다(신규 GenRank 16개 도시는 매칭된 좌표만 포함). 미매칭 장소는 “카카오 상세 정보 미확인”으로 표시됩니다.
+  - 신규 GenRank 도시 16곳 622곳은 지역 질문(카페·맛집·스터디카페·캠핑장) 상위 12곳 중 카카오맵에서 좌표를 확인한 장소입니다. 나머지 AI 추천 장소는 좌표를 확인할 수 없어 제외했습니다.
+  - 해외 도시는 카카오 상세(영업·메뉴·로드뷰)를 지원하지 않으며 Google Maps 길찾기·위키백과 원문으로 연결합니다.
+  - `/api/explore`·`/api/nearby`는 카카오맵 Local 검색 한도를 공유하므로 결과를 10분간 엣지 캐시합니다.
   - 장소 사진은 `wsrv.nl` 공개 리사이즈 프록시를 거칩니다(핫링크 실패 시 아이콘 폴백).
