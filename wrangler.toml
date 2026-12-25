@@ -1,0 +1,13 @@
+name = "pint-map"
+main = "src/worker.js"
+compatibility_date = "2026-05-03"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+SITE_BASE = "https://pint-map.helpaboutflux.workers.dev"
+
+# 시크릿은 `wrangler secret put GENRANK_API_KEY` 로만 주입한다. (.dev.vars.example에는 빈 값만 둔다)

@@ -1,0 +1,262 @@
+{
+ "base": "https://pint-map.helpaboutflux.workers.dev",
+ "passed": 50,
+ "total": 50,
+ "results": [
+  {
+   "name": "health 200 + ok",
+   "ok": true,
+   "detail": "week=2026-12-20 counts={'places': 1001, 'cities': 11, 'questions': 85, 'categories': 8, 'citations': 340, 'kakaoMatched': 576, 'trend': 496, 'badged': 271, 'hot': 290}"
+  },
+  {
+   "name": "health counts",
+   "ok": true,
+   "detail": "{'places': 1001, 'cities': 11, 'questions': 85, 'categories': 8, 'citations': 340, 'kakaoMatched': 576, 'trend': 496, 'badged': 271, 'hot': 290}"
+  },
+  {
+   "name": "SSR home 200",
+   "ok": true,
+   "detail": "683849 chars"
+  },
+  {
+   "name": "home title includes Pint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home meta description",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home canonical",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home og:image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home JSON-LD",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home hero christmas banner",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home feed sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home pill tabbar 3 tabs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home brand line (AI 6곳이 고른 근처 추천)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home 출처 + edition + 방법론",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home no noindex",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home no emoji",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home GenRank 원문 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home 카카오 JS SDK key present (public JS key)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no GenRank secret leak in HTML/JS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SSR /map 200",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "map chips (급상승/실내/혼밥/데이트/저장됨)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "map tabs 전체/맛집/명소/카페",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "map weather chip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "map 출처/edition",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "?sim=error fallback banner",
+   "ok": true,
+   "detail": "fallback banner rendered"
+  },
+  {
+   "name": "sim=error message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "11 city SSR pages (title/og)",
+   "ok": true,
+   "detail": "11/11"
+  },
+  {
+   "name": "SSR place 200",
+   "ok": true,
+   "detail": "국립현대미술관-서울"
+  },
+  {
+   "name": "place 출처/edition/방법론",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place GenRank 원문 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place AI 합의·인용 근거",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place 카카오 상세(SSR)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place 길찾기 링크 3종",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place 저장/스탬프/복사",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place 주변 비슷한 장소",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "place no emoji",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "unmatched place honest fallback",
+   "ok": true,
+   "detail": "비에이블-스터디카페-seoul-songpa"
+  },
+  {
+   "name": "SSR /trends 200",
+   "ok": true,
+   "detail": "86630 chars"
+  },
+  {
+   "name": "SSR /trends?theme=christmas 200",
+   "ok": true,
+   "detail": "21213 chars"
+  },
+  {
+   "name": "SSR /saved 200",
+   "ok": true,
+   "detail": "8048 chars"
+  },
+  {
+   "name": "SSR /about 200",
+   "ok": true,
+   "detail": "10410 chars"
+  },
+  {
+   "name": "robots.txt allow + sitemap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sitemap has city + place URLs",
+   "ok": true,
+   "detail": "1016 urls"
+  },
+  {
+   "name": "/api/places filtered (seoul dining)",
+   "ok": true,
+   "detail": "108"
+  },
+  {
+   "name": "/api/places hot chip",
+   "ok": true,
+   "detail": "93"
+  },
+  {
+   "name": "/api/places busan",
+   "ok": true,
+   "detail": "124"
+  },
+  {
+   "name": "/api/search 성수",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "/api/weather (Open-Meteo)",
+   "ok": true,
+   "detail": "temp=-1 맑음 src=Open-Meteo"
+  },
+  {
+   "name": "/api/cards kakao details",
+   "ok": true,
+   "detail": "12/12 ok, sample photo=True"
+  },
+  {
+   "name": "/api/place-detail (velomaps-api)",
+   "ok": true,
+   "detail": "open=운영 중 phone=True rv=True menu=0"
+  },
+  {
+   "name": "OG PNG cards (14) served",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "info": {
+  "ok_cards": 12,
+  "kakao_checked": 12,
+  "week": "2026-52 주 · 2026-12-20 에디션"
+ }
+}

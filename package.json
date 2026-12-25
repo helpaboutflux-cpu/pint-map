@@ -1,0 +1,17 @@
+{
+  "name": "pint-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "핀트 (Pint) — GenRank.com AI 6곳 실측 데이터 기반 근처 트렌드 지도 (카카오맵 SDK + velomaps-api 장소 상세)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "snapshot": "python3 scripts/build_snapshot.py",
+    "og": "python3 scripts/make_og.py",
+    "serve": "node scripts/serve_local.mjs 8795"
+  },
+  "devDependencies": {
+    "wrangler": "^4.86.0"
+  }
+}

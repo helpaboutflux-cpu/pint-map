@@ -1,0 +1,478 @@
+{
+ "base": "https://pint-map.helpaboutflux.workers.dev",
+ "passed": 94,
+ "total": 94,
+ "results": [
+  {
+   "name": "M home no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M home no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M home no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M home top bar logo + map/search icons",
+   "ok": true,
+   "detail": "[True, True, True]"
+  },
+  {
+   "name": "M home christmas hero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M home hero svg art (no emoji)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M home nearby 2-col cards",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "M home 2-column grid",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "M home card photos load (Kakao photo via velomaps-api)",
+   "ok": true,
+   "detail": "4/4 loaded"
+  },
+  {
+   "name": "M home open status (영업중/영업전/…)",
+   "ok": true,
+   "detail": "['브레이크타임', '영업중', '영업중', '브레이크타임']"
+  },
+  {
+   "name": "M home pill tabbar 3 tabs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M home brand foot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M home weather chip",
+   "ok": true,
+   "detail": "-1° 맑음\n실내 추천"
+  },
+  {
+   "name": "M search overlay open",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M search overlay results (성수)",
+   "ok": true,
+   "detail": "26"
+  },
+  {
+   "name": "M search → place page",
+   "ok": true,
+   "detail": "https://pint-map.helpaboutflux.workers.dev/place/%EC%84%B1%EC%88%98%EC%99%84%EB%8B%B9-seoul-gwangjin"
+  },
+  {
+   "name": "M map engine label",
+   "ok": true,
+   "detail": "지도 · OpenFreeMap (카카오맵 도메인 등록 전 임시)"
+  },
+  {
+   "name": "M map decluttered pins (<=40)",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "M map GenRank badge",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M map search bar + weather chip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M map chips row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M map sheet peek initial",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M sheet 3 snaps (peek→mid→full→peek)",
+   "ok": true,
+   "detail": "('mid', 'full', 'peek')"
+  },
+  {
+   "name": "M sheet drag opens list",
+   "ok": true,
+   "detail": "full"
+  },
+  {
+   "name": "M sheet full: list rows + thumbs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M sheet thumbs load",
+   "ok": true,
+   "detail": "5/6"
+  },
+  {
+   "name": "M tab 맛집 filter",
+   "ok": true,
+   "detail": "서울 · 323곳 → 서울 · 108곳 (skeleton=0)"
+  },
+  {
+   "name": "M chip 급상승 filter",
+   "ok": true,
+   "detail": "서울 · 108곳 → 서울 · 33곳, badges=32"
+  },
+  {
+   "name": "M select row → preview card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M selected pin highlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M city sheet opens (11 cities)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M city switch → 부산",
+   "ok": true,
+   "detail": "부산 · 36곳"
+  },
+  {
+   "name": "M weather chip after city switch",
+   "ok": true,
+   "detail": "7° 맑음\n실내 추천"
+  },
+  {
+   "name": "M empty state visible",
+   "ok": true,
+   "detail": "‘zzqqxx없는곳’에 맞는 장소가 없어요. 다른 검색어를 입력해 보세요."
+  },
+  {
+   "name": "M empty reset restores list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M map no console errors after flows",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M map no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M map no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M ?sim=error fallback banner",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M ?sim=slow shows loading skeleton",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "M ?sim=slow resolves to list",
+   "ok": true,
+   "detail": "서울 · 108곳"
+  },
+  {
+   "name": "M place title",
+   "ok": true,
+   "detail": "국립현대미술관 서울"
+  },
+  {
+   "name": "M place split hero (mini map + photo)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place hero photo loads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place 거리보기 button",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place 영업 상태",
+   "ok": true,
+   "detail": "운영 중"
+  },
+  {
+   "name": "M place 평가 card (AI 합의)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place 평가 rank badge + GenRank link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place citations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place 메뉴/정보 (카카오 상세)",
+   "ok": true,
+   "detail": "메뉴 / 정보 영업 운영 중 · 18:00 까지 주소 서울 종로구 삼청로 30 전화 02-3701-9500 분류 문화,예술 > 문화시설 > 미술"
+  },
+  {
+   "name": "M place info card hours",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place length routes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place save toggle (aria-pressed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place localStorage saved+visited",
+   "ok": true,
+   "detail": "{'saved': 1, 'visited': 1}"
+  },
+  {
+   "name": "M place stamp label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place copy link feedback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place directions sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M place no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M place no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "M place no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "M saved page shows saved card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M saved page visited tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M christmas trends page TOP 10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M trends pill tabbar active 트렌드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "M unmatched place honest '카카오 상세 정보 미확인'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D home no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D home no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "D home shows map layout (panel + map)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home panel header (Pint + city)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home tabs 4 (전체/맛집/명소/카페)",
+   "ok": true,
+   "detail": "['전체', '맛집', '명소', '카페']"
+  },
+  {
+   "name": "D home chips 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home rank list rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home rank rows have number/name/status/thumb",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home map pins numbered ≤40",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "D home map GenRank badge + controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D home list thumbnails load",
+   "ok": true,
+   "detail": "7/8"
+  },
+  {
+   "name": "D home engine label",
+   "ok": true,
+   "detail": "지도 · OpenFreeMap (카카오맵 도메인 등록 전 임시)"
+  },
+  {
+   "name": "D tab 맛집 filter",
+   "ok": true,
+   "detail": "서울 · 323곳 → 서울 · 108곳"
+  },
+  {
+   "name": "D select row → preview + selected pin",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D preview 상세 link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D map search input filters",
+   "ok": true,
+   "detail": "‘강남’ 검색 · 12곳"
+  },
+  {
+   "name": "D chip 급상승 filter",
+   "ok": true,
+   "detail": "서울 · 33곳"
+  },
+  {
+   "name": "D city sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D city switch → 제주",
+   "ok": true,
+   "detail": "제주 · 12곳"
+  },
+  {
+   "name": "D map no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D map no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D map no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D place detail grid + right map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D place mini map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D place no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "D place no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D city page seoul SSR + map",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D about page",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "info": {}
+}
