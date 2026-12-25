@@ -100,6 +100,7 @@
     if (opts.ofmStyle) cfg.ofmStyle = opts.ofmStyle;
     if (opts.kakaoOk !== undefined) cfg.kakaoOk = opts.kakaoOk;
     var center = opts.center || [37.5665, 126.978];
+    if (opts.forceOfm) { return mountOfm(container, opts, center, "ofm"); }
     return detectEngine().then(function (eng) {
       if (eng === "kakao") {
         try { return mountKakao(container, opts, center, eng); }

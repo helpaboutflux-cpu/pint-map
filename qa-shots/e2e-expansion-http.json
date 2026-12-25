@@ -1,0 +1,192 @@
+{
+ "base": "https://pint-map.helpaboutflux.workers.dev",
+ "passed": 37,
+ "total": 37,
+ "results": [
+  {
+   "name": "health 200 + v2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "health 40 cities (28 domestic + 12 overseas)",
+   "ok": true,
+   "detail": "{'places': 1947, 'cities': 40, 'questions': 151, 'categories': 8, 'citations': 356, 'kakaoMatched': 1248, 'trend': 832, 'badged': 444, 'hot': 477, 'domesticCities': 28, 'overseasCities': 12, 'genrankCities': 27, 'kakaoCities': 1, 'wikidataCities': 12, 'genrankPlaces': 1622, 'kakaoPlaces': 51, 'overs"
+  },
+  {
+   "name": "health 1947 places · sources",
+   "ok": true,
+   "detail": "{'places': 1947, 'cities': 40, 'questions': 151, 'categories': 8, 'citations': 356, 'kakaoMatched': 1248, 'trend': 832, 'badged': 444, 'hot': 477, 'domesticCities': 28, 'overseasCities': 12, 'genrankCities': 27, 'kakaoCities': 1, 'wikidataCities': 12, 'genrankPlaces': 1622, 'kakaoPlaces': 51, 'overs"
+  },
+  {
+   "name": "health city groups",
+   "ok": true,
+   "detail": "{'seoul': 1, 'metro': 12, 'local': 15, 'overseas': 12}"
+  },
+  {
+   "name": "40 city SSR pages 200 (title/og/출처)",
+   "ok": true,
+   "detail": "40/40 bad=[]"
+  },
+  {
+   "name": "/city/gimpo 200 trеnd title",
+   "ok": true,
+   "detail": "김포 트렌드 지도 — 김포 카페·맛집·명소 45곳 | 핀트 (Pint)"
+  },
+  {
+   "name": "/city/gimpo GenRank real data (AI 6곳, 원문 질문, 개별 장소)",
+   "ok": true,
+   "detail": "['김포한강오토캠핑장', '가혜리', '더작심스터디카페 김포걸포점', '김포캠핑파크']"
+  },
+  {
+   "name": "/city/gimpo place cards + photos hook",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/gimpo no emoji",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/sokcho 200 + 카카오맵 기준",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/sokcho honest: AI 실측 없음 + 점수 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/sokcho has no fake AI mention count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/tokyo 200 + 해외·위키 기준",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/tokyo OpenFreeMap forced (kakaoOk false in boot)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/tokyo GenRank 해외 여행 질문 실측 card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/tokyo 도쿄 스카이트리 present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/seoul still 323곳 + GenRank",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/city/busan still 124곳",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Gimpo place SSR (GenRank 실측 + 카카오 정보)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Gimpo place 출처 GenRank.com + edition",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Tokyo place SSR: 해외 장소 · 카카오 상세 미지원",
+   "ok": true,
+   "detail": "모드-학원-코쿤-타워-tokyo"
+  },
+  {
+   "name": "Tokyo place SSR: Google Maps 길찾기 기본 + 위키백과 원문",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Tokyo place SSR: no fake place-level AI score (eval card)",
+   "ok": true,
+   "detail": "위키백과·위키데이터 공개 데이터"
+  },
+  {
+   "name": "Sokcho place SSR: 카카오맵 기준 + AI 실측 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/api/explore 김포 장기동 → live places",
+   "ok": true,
+   "detail": "n=40 region=경기 김포시 장기동"
+  },
+  {
+   "name": "/api/explore matchedCity gimpo + regionLabel",
+   "ok": true,
+   "detail": "경기 김포시 장기동"
+  },
+  {
+   "name": "/api/explore places have real coords/kakao id/category",
+   "ok": true,
+   "detail": "김포수변길 2-2코스(라베니체)"
+  },
+  {
+   "name": "/api/explore 김포 장기동 result names are Gimpo places",
+   "ok": true,
+   "detail": "['김포수변길 2-2코스(라베니체)', '크루아타이커진', '나진포천', '숯토리 광주수완지구점', '경기둘레길 김포 58코스']"
+  },
+  {
+   "name": "/api/explore 구래역 → live places (station + 주변)",
+   "ok": true,
+   "detail": "n=33 top=['돈룩업 구래역', '크루아타이커진', '숯토리 광주수완지구점']"
+  },
+  {
+   "name": "/api/nearby (김포 장기동) → live places with distance",
+   "ok": true,
+   "detail": "n=31 top=롯데리아 김포장기점"
+  },
+  {
+   "name": "/api/nearby nearest is in 장기동/김포",
+   "ok": true,
+   "detail": "['롯데리아 김포장기점', '홍스시', '닭가네 춘천닭갈비막국수 장기점']"
+  },
+  {
+   "name": "/place/kakao-{id} live detail 200 (카카오맵 실시간 검색)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/api/cards kakao-{id} → photo/open detail",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sitemap includes 40 cities + 1947 places",
+   "ok": true,
+   "detail": "1991 urls"
+  },
+  {
+   "name": "robots.txt allow + sitemap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/about explains regional data sources + explore APIs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "OG cards served (new cities)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

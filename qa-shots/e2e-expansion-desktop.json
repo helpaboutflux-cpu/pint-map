@@ -1,0 +1,217 @@
+{
+ "base": "https://pint-map.helpaboutflux.workers.dev",
+ "passed": 42,
+ "total": 42,
+ "results": [
+  {
+   "name": "D map seoul loads (list + pins)",
+   "ok": true,
+   "detail": "서울 · 323곳"
+  },
+  {
+   "name": "D map GenRank badge (seoul)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D city sheet opens with 40 cells",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D city picker 4 region tabs (서울/경기·인천/지방/해외)",
+   "ok": true,
+   "detail": "['서울\\n1', '경기·인천\\n12', '지방\\n15', '해외\\n12']"
+  },
+  {
+   "name": "D default tab = 서울 shows only seoul",
+   "ok": true,
+   "detail": "['seoul']"
+  },
+  {
+   "name": "D 경기·인천 tab (12 cities incl gimpo)",
+   "ok": true,
+   "detail": "['incheon', 'suwon', 'gimpo', 'goyang', 'seongnam', 'yongin', 'bucheon', 'hwaseong', 'hanam', 'paju', 'anyang', 'namyangju']"
+  },
+  {
+   "name": "D city search '김포' → gimpo only",
+   "ok": true,
+   "detail": "['gimpo']"
+  },
+  {
+   "name": "D city switch → 김포 45곳",
+   "ok": true,
+   "detail": "김포 · 45곳"
+  },
+  {
+   "name": "D gimpo list shows AI 실측 row + GenRank link",
+   "ok": true,
+   "detail": "가혜리"
+  },
+  {
+   "name": "D gimpo pins on map",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "D gimpo list photos load (카카오 상세)",
+   "ok": true,
+   "detail": "8/8"
+  },
+  {
+   "name": "D gimpo open status loaded (영업중/영업전/…)",
+   "ok": true,
+   "detail": "['영업중', '영업 정보 미확인', '영업중', '영업중', '영업중']"
+  },
+  {
+   "name": "D explore '김포 장기동' → live results in list",
+   "ok": true,
+   "detail": "‘김포 장기동’ 실시간 검색 · 경기 김포시 장기동 · 40곳 rows=40 live=40"
+  },
+  {
+   "name": "D explore label shows 카카오 실시간 + region",
+   "ok": true,
+   "detail": "‘김포 장기동’ 실시간 검색 · 경기 김포시 장기동 · 40곳"
+  },
+  {
+   "name": "D explore pins refreshed on map",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "D live row → preview card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D live preview detail link (/place/kakao-…)",
+   "ok": true,
+   "detail": "/place/kakao-886426478?lat=37.6381516656698&lon=126.67739488331699"
+  },
+  {
+   "name": "D explore '구래역' → live nearby places",
+   "ok": true,
+   "detail": "‘구래역’ 실시간 검색 · 경기 김포시 구래동 6880-8 · 33곳 ['돈룩업 구래역', '크루아타이커진', '숯토리 광주수완지구점', '매드포갈릭 센터원점']"
+  },
+  {
+   "name": "D clear search → back to gimpo 45곳",
+   "ok": true,
+   "detail": "김포 · 45곳"
+  },
+  {
+   "name": "D locate → 내 주변 실시간 nearby results",
+   "ok": true,
+   "detail": "내 주변 1km · 27곳 rows=27"
+  },
+  {
+   "name": "D desktop no console errors (flows)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D desktop no failed requests",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D desktop no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "D /city/gimpo h1 + lede",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D /city/gimpo cards + map pins",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D /city/gimpo 출처 GenRank.com",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D /city/gimpo real photos load",
+   "ok": true,
+   "detail": "4/8"
+  },
+  {
+   "name": "D /city/gimpo no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D /city/tokyo h1 + 위키 기준 lede",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D /city/tokyo map uses OpenFreeMap (overseas, engine=ofm)",
+   "ok": true,
+   "detail": "ofm"
+  },
+  {
+   "name": "D /city/tokyo pins + cards",
+   "ok": true,
+   "detail": "18"
+  },
+  {
+   "name": "D /city/tokyo GenRank 해외 여행 질문 실측 block",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D overseas detail: 해외 장소 · 카카오 상세 미지원",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D overseas detail: Google Maps 길찾기 기본 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D overseas detail: 위키백과 원문 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D overseas detail map: OpenFreeMap (engine=ofm)",
+   "ok": true,
+   "detail": "ofm"
+  },
+  {
+   "name": "D overseas pages no console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D overseas pages no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "D /city/sokcho 카카오맵 기준 + honest notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D /city/sokcho cards/pins + badges",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D /city/sokcho photos load",
+   "ok": true,
+   "detail": "4/8"
+  },
+  {
+   "name": "D /city/sokcho no console errors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

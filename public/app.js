@@ -549,7 +549,13 @@
       state.city = c; state.origin = null; state.radius = null; state.q = ""; state.selected = null; state.live = null; state.nearby = null; state.liveMeta = null;
       try { var u = new URL(location.href); u.searchParams.set("city", slug); u.searchParams.delete("tab"); u.searchParams.delete("chip"); history.replaceState(null, "", u.pathname + "?" + u.searchParams.toString()); } catch (e) {}
       state.weather = null;
-      if (window.PintMap && mapReady) PintMap.moveTo(mapEl, c.center[0], c.center[1], c.overseas ? 12 : 11);
+      if (c.overseas && window.PintMap && mapReady && PintMap.engineOf(mapEl) === "kakao") {
+        // 해외 도시는 카카오맵 타일(한국 전용) 대신 OpenFreeMap으로 다시 그립니다.
+        mapReady = false;
+        PintMap.init(mapEl, Object.assign({}, initOpts, { forceOfm: true, places: pinList(), center: c.center, zoom: 12, onReady: function (eng) { mapReady = true; updateEngineLabel(eng); if (state.places.length) PintMap.fit(mapEl, state.places.slice(0, 36), { padding: mapPad() }); } }));
+      } else if (window.PintMap && mapReady) {
+        PintMap.moveTo(mapEl, c.center[0], c.center[1], c.overseas ? 12 : 11); updateEngineLabel(PintMap.engineOf(mapEl) || "ofm");
+      }
       renderControls(); loadPlaces();
       api("/api/weather?city=" + encodeURIComponent(slug)).then(function (d) { if (d && d.weather) { state.weather = d.weather; updateWeatherChip(); renderControls(); } }).catch(function () {});
     }
